@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스타일노트 · 요즘 옷 스타일 한눈에</title>
+<meta name="description" content="2027 봄·여름과 2026 겨울 패션 트렌드를 일러스트로 한눈에. 스타일, 컬러, 아이템, 입는 법까지 밝고 깔끔하게 모았어요.">
+<style>
+  :root { --ink:#1f2330; --mut:#7b8294; --line:#ebedf3; --bg:#fbfbfd; --pink:#ff7aa2; --blue:#5b8cff; --accent:#1f2330; --serif:"Nanum Myeongjo","Noto Serif KR",serif; --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  [hidden] { display:none !important; }
+  html, body { margin:0; }
+  body { background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.55; }
+  .wrap { max-width:980px; margin:0 auto; padding:0 18px 60px; }
+  header { padding:34px 0 8px; text-align:center; }
+  .logo { font-family:var(--serif); font-weight:800; font-size:2rem; letter-spacing:.08em; }
+  .logo i { font-style:normal; color:var(--pink); }
+  header p { margin:6px 0 0; color:var(--mut); font-size:.92rem; }
+  .tabs { display:flex; justify-content:center; gap:6px; margin:22px 0 6px; flex-wrap:wrap; }
+  .tab { padding:9px 18px; border-radius:999px; border:1px solid var(--line); background:#fff; font:inherit; font-size:.88rem; font-weight:600; color:var(--mut); cursor:pointer; }
+  .tab.on { background:var(--ink); border-color:var(--ink); color:#fff; }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:14px 0 20px; }
+  .chip { padding:7px 14px; border-radius:999px; border:1px solid var(--line); background:#fff; font:inherit; font-size:.82rem; color:var(--ink); cursor:pointer; }
+  .chip.on { background:#fff3f7; border-color:var(--pink); color:#d2386a; font-weight:700; }
+  .rand { display:block; margin:0 auto 22px; padding:11px 22px; border:0; border-radius:999px; background:linear-gradient(135deg,#ff9ab8,#ffb778); color:#fff; font:inherit; font-weight:700; font-size:.92rem; cursor:pointer; box-shadow:0 6px 16px rgba(255,122,162,.3); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:16px; }
+  @media (max-width:520px) { .grid { grid-template-columns:repeat(2,1fr); gap:12px; } .wrap { padding:0 12px 60px; } }
+  .card { position:relative; background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden; cursor:pointer; transition:transform .18s, box-shadow .18s; text-align:left; padding:0; font:inherit; color:inherit; }
+  .card:hover, .card:focus-visible { transform:translateY(-3px); box-shadow:0 14px 30px rgba(40,50,90,.1); outline:none; }
+  .card svg { display:block; width:100%; height:auto; }
+  .cb { padding:12px 14px 14px; } .cb .sn { font-size:.68rem; color:var(--mut); letter-spacing:.14em; } .cb h3 { margin:2px 0 6px; font-size:1.02rem; }
+  .tg { display:flex; gap:5px; flex-wrap:wrap; } .tg span { font-size:.68rem; padding:3px 8px; border-radius:999px; background:#f3f4f9; color:#5d6579; }
+  .tg .s { background:#fff0f4; color:#d2386a; } .tg .w { background:#eef3ff; color:#3d63c9; }
+  .heart { position:absolute; right:10px; top:10px; width:36px; height:36px; border-radius:50%; border:0; background:rgba(255,255,255,.85); font-size:1.1rem; cursor:pointer; color:#b8bdca; }
+  .heart.on { color:#ff4f80; }
+  .sec { margin:6px 2px 14px; font-weight:800; font-size:1.1rem; } .sub { margin:-8px 2px 16px; font-size:.84rem; color:var(--mut); }
+  /* colors */
+  .pal { margin-bottom:26px; } .pal h3 { margin:0 0 2px; font-size:1rem; } .pal p { margin:0 0 10px; font-size:.82rem; color:var(--mut); }
+  .sw { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:10px; }
+  .sw div { border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; font-size:.78rem; } .sw i { display:block; height:64px; } .sw span { display:block; padding:7px 10px; } .sw b { display:block; font-size:.8rem; } .sw small { color:var(--mut); }
+  /* items */
+  .ig { margin-bottom:22px; } .ig h3 { margin:0 0 8px; font-size:.95rem; }
+  .it { display:flex; align-items:center; gap:10px; padding:11px 14px; margin-bottom:8px; background:#fff; border:1px solid var(--line); border-radius:14px; cursor:pointer; font-size:.9rem; }
+  .it input { width:19px; height:19px; accent-color:#ff4f80; flex:none; } .it.on { background:#fff7fa; border-color:#ffc7d7; } .it small { margin-left:auto; color:var(--mut); font-size:.74rem; }
+  .empty { text-align:center; color:var(--mut); padding:36px 8px; font-size:.9rem; }
+  /* modal */
+  #ov { position:fixed; inset:0; z-index:50; background:rgba(25,28,40,.45); display:flex; align-items:flex-end; justify-content:center; }
+  #sheet { background:#fff; width:100%; max-width:760px; max-height:92vh; overflow:auto; border-radius:26px 26px 0 0; padding:0 0 28px; animation:up .25s ease; position:relative; }
+  @media (min-width:760px) { #ov { align-items:center; } #sheet { border-radius:26px; } }
+  @keyframes up { from { transform:translateY(40px); opacity:.4 } to { transform:none; opacity:1 } }
+  .close { position:absolute; right:12px; top:12px; width:38px; height:38px; border-radius:50%; border:0; background:rgba(255,255,255,.9); font-size:1.3rem; cursor:pointer; z-index:2; }
+  .dg { display:grid; grid-template-columns:1fr; } @media (min-width:640px) { .dg { grid-template-columns:300px 1fr; } }
+  .dg .fg svg { display:block; width:100%; height:auto; }
+  .dg .info { padding:18px 22px 4px; } .dg h2 { margin:2px 0 4px; font-size:1.4rem; } .dg .en { font-size:.72rem; letter-spacing:.16em; color:var(--mut); }
+  .dg p { margin:10px 0; font-size:.92rem; color:#3b4256; } .dg h4 { margin:16px 0 6px; font-size:.84rem; color:var(--mut); letter-spacing:.06em; }
+  .dg ul { margin:0; padding-left:18px; font-size:.9rem; } .dg li { margin:3px 0; }
+  .dots { display:flex; gap:8px; flex-wrap:wrap; } .dots i { width:34px; height:34px; border-radius:50%; border:1px solid rgba(0,0,0,.08); }
+  .btn { margin-top:14px; padding:10px 18px; border-radius:999px; border:1px solid var(--ink); background:#fff; font:inherit; font-weight:700; font-size:.84rem; cursor:pointer; } .btn.on { background:#ff4f80; border-color:#ff4f80; color:#fff; }
+  footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line); font-size:.74rem; color:var(--mut); line-height:1.8; text-align:center; } footer a { color:var(--mut); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">STYLE<i>.</i>NOTE</div>
+    <p>요즘 옷 스타일을 한눈에, 스타일노트</p>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-v="style">스타일</button><button class="tab" data-v="color">컬러</button><button class="tab" data-v="item">아이템</button><button class="tab" data-v="fav">♥ 찜</button>
+    </div>
+  </header>
+
+  <section id="v-style">
+    <div class="bar" id="bar"></div>
+    <button class="rand" id="rand">🎲 오늘 뭐 입지? 랜덤 스타일</button>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="v-color" hidden>
+    <div class="sec">이번 시즌 컬러</div><p class="sub">런웨이와 매체에서 언급된 색을 중심으로, 코디에 쉽게 쓰는 팔레트로 정리했어요.</p>
+    <div id="pals"></div>
+  </section>
+
+  <section id="v-item" hidden>
+    <div class="sec">시즌 아이템 체크</div><p class="sub">갖고 싶은 아이템을 체크해 두세요. 이 기기에만 저장돼요.</p>
+    <div id="items"></div>
+  </section>
+
+  <section id="v-fav" hidden>
+    <div class="sec">찜한 스타일</div><div class="grid" id="favGrid"></div>
+    <div class="sec" style="margin-top:26px">갖고 싶은 아이템</div><div id="favItems"></div>
+  </section>
+
+  <footer>
+    트렌드 정보는 보그 코리아, 엘르 코리아, 하퍼스 바자 코리아, 더블유 코리아 등 패션 매체의 2026년 기사를 검색해 정리했어요.<br>
+    일러스트는 이 사이트를 위해 직접 그린 그림이며 특정 브랜드·모델과 무관해요. 스타일링 제안은 일반적인 코디 방법이에요.<br>
+    <a href="https://www.vogue.co.kr" target="_blank" rel="noopener">Vogue Korea</a> · <a href="https://www.elle.co.kr" target="_blank" rel="noopener">Elle Korea</a> · <a href="https://www.harpersbazaar.co.kr" target="_blank" rel="noopener">Harper's Bazaar Korea</a>
+  </footer>
+</div>
+<div id="ov" hidden><div id="sheet" role="dialog" aria-modal="true" aria-label="스타일 상세"></div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[m]));
+
+/* ───────── 일러스트 ───────── */
+let uid = 0;
+function fig(o) {
+  const u = ++uid, sk = o.skin || "#f4d2ba", hair = o.hair || "#3b2a24", out = [];
+  const P = (d, f, x = "") => out.push(`<path d="${d}" fill="${f}" ${x}/>`);
+  const L = (d, c, w, x = "") => out.push(`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`);
+  const C = (cx, cy, r, f, x = "") => out.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}" ${x}/>`);
+  const E = (cx, cy, rx, ry, f, x = "") => out.push(`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${f}" ${x}/>`);
+  out.push(`<rect width="200" height="260" fill="${o.bg || "#f4f1ff"}"/>`);
+  C(100, 120, 84, "#fff", 'opacity=".45"');
+  E(100, 247, 46, 5, "rgba(30,35,60,.10)");
+  // 긴 머리 뒤
+  if (o.hairStyle === "long") P("M80 40 Q80 18 100 18 Q120 18 120 40 L125 94 Q100 100 75 94Z", hair);
+  if (o.hairStyle === "bob") P("M80 40 Q80 18 100 18 Q120 18 120 40 L122 64 Q100 69 78 64Z", hair);
+  const b = o.bottom || { t: "pants", c: "#cfd6e4" }, fl = b.fl || 0, legCol = o.tights || sk;
+  const lx = 89 - fl / 2, rx = 111 + fl / 2;
+  // 다리
+  const skirt = ["midi", "mini", "balloon", "long"].includes(b.t) || o.dress;
+  if (skirt) { L("M91 130 L89 228", legCol, 15); L("M109 130 L111 228", legCol, 15); }
+  // 신발/부츠
+  if (o.boots) { L("M90 188 L89 230", o.boots, 17); L("M110 188 L111 230", o.boots, 17); E(86, 237, 12, 6, o.boots); E(114, 237, 12, 6, o.boots); }
+  else { E(lx - 2, 237, 12, 5.5, o.shoes || "#fff", 'stroke="#d5d9e6" stroke-width="1"'); E(rx + 2, 237, 12, 5.5, o.shoes || "#fff", 'stroke="#d5d9e6" stroke-width="1"'); }
+  // 하의
+  const len = b.len || 230;
+  if (!o.dress) {
+    if (b.t === "pants") { P(`M78 126 L100 126 L98 ${len} L${80 - fl} ${len}Z`, b.c); P(`M100 126 L122 126 L${120 + fl} ${len} L102 ${len}Z`, b.c); }
+    if (b.t === "midi") P(`M77 126 L123 126 L${133 + fl} ${b.len || 196} L${67 - fl} ${b.len || 196}Z`, b.c);
+    if (b.t === "long") P(`M77 126 L123 126 L${136 + fl} 228 L${64 - fl} 228Z`, b.c);
+    if (b.t === "mini") P(`M78 126 L122 126 L128 ${b.len || 164} L72 ${b.len || 164}Z`, b.c);
+    if (b.t === "balloon") P("M78 126 Q54 150 70 182 Q100 190 130 182 Q146 150 122 126Z", b.c);
+  }
+  // 상의 / 원피스
+  const top = o.top || { c: "#fff", t: "knit" }, ov = top.ov || 0;
+  if (o.dress) P(`M74 68 L126 68 L122 126 L${138 + (o.dress.fl || 0)} ${o.dress.len || 178} L${62 - (o.dress.fl || 0)} ${o.dress.len || 178} L78 126Z`, o.dress.c);
+  else P(`M72 68 L128 68 L${124 + ov} 132 L${76 - ov} 132Z`, top.c);
+  if (o.print) { const pc = o.print; [[84, 86], [100, 80], [116, 88], [90, 104], [110, 108], [96, 122], [118, 120], [80, 118]].forEach(([x, y], i) => { C(x, y, 4.2, pc[i % pc.length]); C(x, y, 1.4, "#fff8d8"); }); }
+  if (o.nordic) { const nc = o.nordic; [92, 108].forEach(y => { L(`M${76 - ov} ${y} l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6`, nc, 3); }); [100].forEach(y => L(`M${76 - ov} ${y + 13} h${48 + ov * 2}`, nc, 2, 'stroke-dasharray="3 4"')); }
+  if (top.t === "vneck" && !o.dress) P("M92 68 L108 68 L100 86Z", sk);
+  if (top.t === "turtle" && !o.dress) P("M91 60 L109 60 L110 74 L90 74Z", top.c);
+  // 소매 (이너)
+  const sc = o.dress ? o.dress.c : top.c, sl = o.sleeve || "long";
+  if (!o.outer) {
+    if (sl === "long") { L("M73 78 L60 134", sc, 13); L("M127 78 L140 134", sc, 13); }
+    if (sl === "short") { L("M73 78 L66 98", sc, 13); L("M127 78 L134 98", sc, 13); L("M66 98 L60 134", sk, 10); L("M134 98 L140 134", sk, 10); }
+    if (sl === "none") { L("M73 78 L60 134", sk, 10); L("M127 78 L140 134", sk, 10); }
+  } else if (o.outer.t !== "vest") { }
+  // 아우터
+  const ot = o.outer;
+  if (ot) {
+    const c = ot.c, fur = ot.fur;
+    L("M73 78 L60 134", c, 15); L("M127 78 L140 134", c, 15);
+    if (ot.t === "coat") { const Ln = ot.len || 206; P(`M66 68 L95 68 L92 ${Ln} L56 ${Ln}Z`, c); P(`M134 68 L105 68 L108 ${Ln} L144 ${Ln}Z`, c); }
+    if (ot.t === "cardigan") { const Ln = ot.len || 156; P(`M67 68 L95 68 L93 ${Ln} L63 ${Ln}Z`, c); P(`M133 68 L105 68 L107 ${Ln} L137 ${Ln}Z`, c); }
+    if (ot.t === "jacket") { P("M66 68 L134 68 L138 140 L62 140Z", c); L("M100 70 L100 140", "rgba(0,0,0,.12)", 1.4); }
+    if (ot.t === "wind") { P("M66 68 L134 68 L138 152 L62 152Z", c); L("M100 66 L100 152", "rgba(0,0,0,.14)", 1.4); if (ot.stripe) { L("M66 96 L134 96", ot.stripe, 4); L("M64 112 L136 112", ot.stripe, 4); } P("M90 64 L110 64 L106 74 L94 74Z", c); }
+    if (ot.t === "parka") { P("M64 68 L136 68 L142 176 L58 176Z", c); L("M100 66 L100 176", "rgba(0,0,0,.14)", 1.4); }
+    if (fur) {
+      const fc = ot.furC || "#fffaf2";
+      for (let i = 0; i < 7; i++) { C(70 + i * 3.2, 74 + i * 2, 5, fc); C(130 - i * 3.2, 74 + i * 2, 5, fc); }
+      [[60, 134], [140, 134]].forEach(([x, y]) => { [-5, 0, 5].forEach(d => C(x + d * .6, y + 2 + Math.abs(d) * .2, 5.5, fc)); });
+      if (ot.t === "coat") { const Ln = ot.len || 206; for (let i = 0; i < 9; i++) { C(58 + i * 4.4 - 0, Ln - 1, 4, fc); C(143 - i * 4.4, Ln - 1, 4, fc); } }
+    }
+    if (ot.t === "parka" && fur) { E(100, 66, 22, 9, ot.furC || "#fffaf2"); }
+  }
+  // 손
+  const hc = o.gloves || sk;
+  if (o.gloves) { L("M69 92 L60 134", o.gloves, 12); L("M131 92 L140 134", o.gloves, 12); }
+  C(60, 138, 6, hc); C(140, 138, 6, hc);
+  // 목, 얼굴
+  if (!(top.t === "turtle" && !o.dress)) P("M94 56 L106 56 L106 70 L94 70Z", sk);
+  C(100, 42, 16.5, sk);
+  C(94, 44, 1.6, "#2b2430"); C(106, 44, 1.6, "#2b2430"); C(90, 49, 3, "#ffb9c4", 'opacity=".5"'); C(110, 49, 3, "#ffb9c4", 'opacity=".5"');
+  L("M97 51 Q100 54 103 51", "#c9686f", 1.4);
+  // 머리 앞
+  P("M82 41 Q83 20 100 20 Q117 20 118 41 Q108 27 100 30 Q92 27 82 41Z", hair);
+  // 액세서리
+  if (o.glasses) { out.push(`<g><rect x="80" y="36" width="19" height="15" rx="6" fill="${o.glasses}" opacity=".92"/><rect x="101" y="36" width="19" height="15" rx="6" fill="${o.glasses}" opacity=".92"/><path d="M99 41 h2" stroke="${o.glasses}" stroke-width="2"/></g>`); }
+  if (o.scarf) { E(100, 71, 19, 8, o.scarf); L("M92 74 L88 104", o.scarf, 9); }
+  if (o.hat) { P("M82 33 Q84 12 100 12 Q116 12 118 33Z", o.hat); out.push(`<rect x="80" y="30" width="40" height="8" rx="4" fill="${o.hatBrim || o.hat}"/>`); if (o.hatFur) { [84, 92, 100, 108, 116].forEach(x => C(x, 33, 5, "#fffaf2")); } }
+  if (o.necklace) { L("M95 70 Q100 118 105 70", o.necklace, 1.6); C(100, 112, 4.6, o.necklace); C(100, 112, 2, "#fff"); }
+  return `<svg viewBox="0 0 200 260" role="img" aria-label="${esc(o.label || "코디 일러스트")}">${out.join("")}</svg>`;
+}
+
+/* ───────── 데이터 ───────── */
+const SEASONS = [["all", "전체"], ["ss27", "27 봄·여름 미리보기"], ["fw26", "26 가을·겨울"]];
+const SN = { ss27: "2027 S/S", fw26: "2026 F/W" };
+const STYLES = [
+ { id:"syrup", s:"ss27", name:"시럽코어", en:"SYRUPCORE", tags:["파스텔","부드러운 컬러"], who:"공용",
+   desc:"시럽처럼 은은하게 번지는 파스텔 컬러 무드예요. 병아리색 카디건 셋업, 베이비 블루 드레스, 캔디 핑크 팬츠 같은 룩이 다음 시즌 런웨이를 채웠다고 소개돼요.",
+   items:["파스텔 카디건 셋업","베이비 블루 원피스","캔디 핑크 팬츠"], how:["한 벌만 파스텔로 포인트를 주고 나머지는 아이보리·화이트로 정리해요","같은 색 계열로 톤온톤을 맞추면 한결 고급스러워요","은은한 색일수록 소재의 질감(니트, 코튼)이 중요해요"],
+   pal:["#F7E58B","#B8D8F5","#F7B6CD"], fig:{ bg:"#fff8e1", hairStyle:"bob", dress:{c:"#B8D8F5", len:176}, outer:{t:"cardigan", c:"#F9E9A0", len:150}, sleeve:"long", shoes:"#fff", label:"베이비 블루 원피스에 병아리색 카디건" } },
+ { id:"midi", s:"ss27", name:"미디 스커트 룩", en:"MIDI SKIRT", tags:["스커트","미디 기장"], who:"여성",
+   desc:"2027 봄·여름은 스커트가 중심이고, 특히 미디 스커트 강세가 이어질 거라고 해요. 팬츠보다 스커트가 앞서는 시즌이에요.",
+   items:["미디 스커트","니트 탑","로퍼·플랫 슈즈"], how:["상의를 짧거나 몸에 맞는 걸로 고르면 비율이 좋아 보여요","스커트가 무늬 없이 단정하면 가방과 신발로 포인트를 줘요","키가 작다면 하이웨이스트로 허리선을 올려 보세요"],
+   pal:["#E9DFC9","#A7BFA2","#F4EFE6"], fig:{ bg:"#eef6ee", hairStyle:"long", top:{c:"#F4EFE6", t:"knit"}, bottom:{t:"midi", c:"#A7BFA2", len:198}, sleeve:"long", shoes:"#e9dfc9", label:"크림 니트와 세이지 미디 스커트" } },
+ { id:"sixty", s:"ss27", name:"60년대 무드", en:"SIXTIES", tags:["A라인","피터팬 칼라"], who:"여성",
+   desc:"디자이너들이 1960년대 미학에 빠져 있고, A라인 드레스와 피터팬 칼라 재킷이 대표 룩으로 언급돼요.",
+   items:["A라인 원피스","피터팬 칼라 재킷","메리제인 슈즈"], how:["단정한 A라인 원피스에 작은 가방을 매치해 보세요","색은 아이보리나 연한 파스텔이 클래식한 분위기를 살려요","머리는 단정하게 묶거나 헤어밴드로 마무리해요"],
+   pal:["#FDE3E9","#F5F0E4","#D7E3F5"], fig:{ bg:"#fff0f3", hairStyle:"bob", dress:{c:"#FDE3E9", len:182, fl:8}, outer:{t:"jacket", c:"#F5F0E4"}, sleeve:"short", tights:"#fff", shoes:"#3b2a24", label:"A라인 원피스에 아이보리 재킷" } },
+ { id:"bigacc", s:"ss27", name:"빅 액세서리", en:"BIG ACCESSORIES", tags:["빅 선글라스","롱 주얼리"], who:"공용",
+   desc:"액세서리는 더 길게, 아이웨어는 더 크게. 길게 늘어뜨린 주얼리와 얼굴을 감싸는 큰 선글라스가 눈에 띄는 시즌이에요.",
+   items:["빅 셰이프 선글라스","롱 목걸이","오버사이즈 귀걸이"], how:["옷은 단색 베이직으로 두고 액세서리 한두 개에 힘을 줘요","큰 선글라스는 얼굴형에 맞는 모양을 골라요","길게 늘어진 목걸이는 심플한 티셔츠 위에 잘 어울려요"],
+   pal:["#FFFFFF","#E8D9C2","#2B2B33"], fig:{ bg:"#f1f6ff", hairStyle:"long", top:{c:"#fff", t:"knit"}, bottom:{t:"pants", c:"#E8D9C2", fl:6}, sleeve:"short", glasses:"#2b2b33", necklace:"#d9a441", shoes:"#fff", label:"흰 티셔츠에 큰 선글라스와 롱 목걸이" } },
+ { id:"sporty", s:"ss27", name:"세련된 스포츠웨어", en:"REFINED SPORTS", tags:["트랙 수트","바람막이"], who:"공용",
+   desc:"트랙 수트와 바람막이 같은 스포츠웨어가 한층 세련된 모습으로 돌아온다고 해요.",
+   items:["바람막이 재킷","트랙 팬츠","스니커즈"], how:["색은 두 가지 이내로 맞추면 깔끔해요","반짝이는 소재나 로퍼와 섞으면 일상복으로도 좋아요","셋업으로 입을 땐 이너를 단색 티셔츠로 가볍게 해요"],
+   pal:["#CFE3FF","#FFFFFF","#FF8FA9"], fig:{ bg:"#eef5ff", hairStyle:"short", hair:"#2a2230", outer:{t:"wind", c:"#CFE3FF", stripe:"#ffffff"}, bottom:{t:"pants", c:"#CFE3FF", fl:2}, top:{c:"#fff", t:"knit"}, shoes:"#fff", label:"하늘색 트랙 수트" } },
+ { id:"print", s:"ss27", name:"프린트맥싱", en:"PRINTMAXXING", tags:["플라워","패턴"], who:"공용",
+   desc:"뉴욕 패션위크에서는 프린트를 겹쳐 입는 프린트맥싱이 주목받았고, 플라워 패턴도 함께 언급됐어요.",
+   items:["플라워 프린트 탑","패턴 스커트","컬러 스카프"], how:["프린트는 한 가지를 메인으로 두고, 나머지는 단색으로 받쳐요","처음이라면 같은 색이 들어간 패턴끼리 섞어 보세요","작은 소품부터 패턴을 시작하는 것도 좋은 방법이에요"],
+   pal:["#FFB3C7","#FFD966","#9AD5C0"], fig:{ bg:"#fff5ef", hairStyle:"long", hair:"#4a2f25", top:{c:"#fff3e0", t:"knit"}, print:["#FF8FB0","#FFC247","#7BC9AE"], bottom:{t:"midi", c:"#FDE8D8", len:196}, sleeve:"short", shoes:"#fff", label:"플라워 프린트 탑과 미디 스커트" } },
+ { id:"furcoat", s:"fw26", name:"퍼 트리밍 코트", en:"FUR-TRIMMED COAT", tags:["털 소재","오페라 코트"], who:"공용",
+   desc:"깃과 소매에 털을 두른 오페라 코트가 이번 겨울 대표 아우터로 꼽혀요. 페이크 퍼 머플러와 털모자도 함께 매치돼요.",
+   items:["퍼 트리밍 코트","페이크 퍼 머플러","털모자"], how:["코트가 화려하니 안에는 단색 니트와 슬랙스로 단정하게 입어요","코트와 털 색을 비슷한 톤으로 맞추면 부드러워 보여요","페이크 퍼는 관리가 쉬워 처음 시도하기 좋아요"],
+   pal:["#7A5A48","#FFFAF2","#2F2A26"], fig:{ bg:"#f7f1ec", hairStyle:"bob", top:{c:"#f0e6da", t:"turtle"}, bottom:{t:"pants", c:"#3a3a44", fl:2}, outer:{t:"coat", c:"#8a6a58", fur:true, len:204}, boots:"#3a2e2a", label:"털로 장식한 갈색 코트" } },
+ { id:"colorknit", s:"fw26", name:"컬러 브이넥 니트", en:"COLOR V-NECK KNIT", tags:["레드","퍼플"], who:"공용",
+   desc:"무채색이 많던 지난해와 달리 레드와 퍼플 브이넥 니트가 눈에 띄어요. 어두운 코트 안에 한 뼘만 보여도 룩에 생기가 돌아요.",
+   items:["레드 브이넥 니트","퍼플 브이넥 니트","어두운 롱코트"], how:["아우터와 하의는 차콜·블랙으로 두고 니트만 컬러로 둬요","니트 아래 셔츠 깃을 살짝 보이게 하면 단정해 보여요","빨간색이 부담스러우면 버건디부터 시작해 보세요"],
+   pal:["#C23B3B","#6B3FA0","#2F2F38"], fig:{ bg:"#fff0f0", hairStyle:"short", hair:"#2a2230", top:{c:"#D24545", t:"vneck"}, bottom:{t:"pants", c:"#3a3a44"}, outer:{t:"coat", c:"#35353f", len:200}, shoes:"#2b2b33", label:"차콜 코트 안의 빨간 브이넥 니트" } },
+ { id:"nordic", s:"fw26", name:"노르딕 패턴 니트", en:"NORDIC KNIT", tags:["두꺼운 니트","기하학 패턴"], who:"공용",
+   desc:"두툼한 니트에 기하학 또는 전통 노르딕 패턴을 넣은 스타일이 이번 겨울 주목받는 아이템으로 소개돼요.",
+   items:["노르딕 패턴 니트","울 팬츠","두꺼운 양말·부츠"], how:["니트가 두꺼우니 하의는 슬림하거나 스트레이트로 균형을 맞춰요","패턴 색이 하나쯤 하의나 소품과 이어지면 통일감이 생겨요","여유 있게 입는 오버사이즈 핏이 따뜻해 보여요"],
+   pal:["#E9E4DA","#C0463A","#2E4A62"], fig:{ bg:"#eef3f8", hairStyle:"long", top:{c:"#E9E4DA", t:"knit", ov:6}, nordic:"#C0463A", bottom:{t:"pants", c:"#3b4a63"}, sleeve:"long", boots:"#5b463a", label:"노르딕 패턴의 두꺼운 니트" } },
+ { id:"opera", s:"fw26", name:"오페라 글러브 & 승마 부츠", en:"OPERA GLOVES & RIDING BOOTS", tags:["긴 장갑","승마 부츠"], who:"여성",
+   desc:"팔꿈치 가까이 오는 오페라 글러브가 2026 가을·겨울 컬렉션 여러 브랜드에 등장했고, 무릎까지 오는 승마 부츠가 함께 언급돼요.",
+   items:["오페라 글러브","무릎까지 오는 승마 부츠","롱 코트"], how:["장갑이 포인트이니 옷은 단색으로 정리해요","부츠는 스커트나 슬림한 팬츠 안에 넣어 신으면 라인이 깔끔해요","가죽 소재 하나로 색을 맞추면 세련돼 보여요"],
+   pal:["#3B2A24","#E8DCC8","#7A1F2B"], fig:{ bg:"#f6f0ea", hairStyle:"long", hair:"#2a1d19", dress:{c:"#E8DCC8", len:168}, gloves:"#3B2A24", boots:"#3B2A24", sleeve:"none", label:"긴 장갑과 승마 부츠" } },
+ { id:"teal", s:"fw26", name:"청록·딥그린 포인트", en:"TEAL & DEEP GREEN", tags:["포인트 컬러","소품"], who:"공용",
+   desc:"WGSN이 꼽은 메인 컬러인 청록 계열과 딥그린, 올리브 그린을 모자·머플러·장갑 같은 소품으로 활용하라는 제안이 있어요.",
+   items:["청록 머플러","딥그린 비니","올리브 장갑"], how:["베이지·그레이 코트에 소품 한두 개로 색을 더해요","소품 색을 모두 같은 계열로 맞추면 정돈돼요","색이 어렵다면 목도리부터 시작해 보세요"],
+   pal:["#1F8A8A","#1F4D3A","#6B7035"], fig:{ bg:"#eaf6f4", hairStyle:"bob", top:{c:"#fff", t:"knit"}, bottom:{t:"pants", c:"#cfc6b8", fl:2}, outer:{t:"coat", c:"#d8cfc2", len:200}, scarf:"#1F8A8A", hat:"#1F4D3A", gloves:"#6B7035", boots:"#4a3b32", label:"베이지 코트에 청록 목도리와 딥그린 모자" } },
+ { id:"volume", s:"fw26", name:"볼륨 실루엣", en:"VOLUME SILHOUETTE", tags:["하렘 팬츠","벌룬 스커트"], who:"공용",
+   desc:"미니멀이 물러나고 하렘 팬츠, 풍성한 벌룬 스커트 같은 볼륨 있는 실루엣이 떠오른다는 분석이 있어요.",
+   items:["벌룬 스커트","하렘 팬츠","몸에 붙는 니트"], how:["아래가 풍성하면 위는 몸에 붙는 니트로 균형을 맞춰요","한 번에 한 곳만 볼륨을 주는 게 안전해요","신발은 슬림한 부츠로 라인을 정리해요"],
+   pal:["#E7D9F5","#2F2F38","#F4EFE6"], fig:{ bg:"#f5f0fb", hairStyle:"short", hair:"#3a2a40", top:{c:"#2F2F38", t:"turtle"}, bottom:{t:"balloon", c:"#E7D9F5"}, tights:"#2F2F38", sleeve:"long", boots:"#2b2b33", label:"몸에 붙는 니트와 풍성한 벌룬 스커트" } },
+ { id:"parka", s:"fw26", name:"털 달린 야상", en:"FUR-HOODED PARKA", tags:["야상","실용"], who:"공용",
+   desc:"모자에 털이 달린 야상이 이번 겨울 아우터로 소개돼요. 실용성과 활용도가 중요한 흐름과도 잘 맞아요.",
+   items:["털 후드 야상","청바지·카고 팬츠","방한 부츠"], how:["야상은 올리브나 카키로 두고 이너는 밝은 색으로 맞춰요","후드 털이 풍성하니 목도리는 생략해도 좋아요","편한 신발과 함께 일상 코디로 입기 좋아요"],
+   pal:["#6B7035","#FFFAF2","#3E4A5C"], fig:{ bg:"#f1f3e6", hairStyle:"short", hair:"#2a2230", top:{c:"#fff", t:"knit"}, bottom:{t:"pants", c:"#4c5b73", fl:2}, outer:{t:"parka", c:"#7A8040", fur:true}, boots:"#4a3b32", label:"올리브색 털 후드 야상" } },
+ { id:"poet", s:"fw26", name:"포엣코어", en:"POETCORE", tags:["서정적","레이어드"], who:"공용",
+   desc:"핀터레스트가 주요 트렌드로 꼽은 서정적인 무드예요. 부드러운 니트와 긴 스커트처럼 시를 닮은 차분한 코디를 말해요.",
+   items:["카디건","롱 스커트","낡은 느낌의 가죽 가방"], how:["색은 크림, 베이지, 올리브처럼 낮은 채도로 맞춰요","니트 위에 얇은 카디건을 겹쳐 레이어드해요","소품은 오래 입은 듯한 소재가 어울려요"],
+   pal:["#F1E8D6","#B9A98B","#7C8363"], fig:{ bg:"#f7f2e8", hairStyle:"long", top:{c:"#f1e8d6", t:"knit"}, bottom:{t:"long", c:"#8f9a6c"}, outer:{t:"cardigan", c:"#c9b99a", len:154}, sleeve:"long", shoes:"#6b5646", label:"카디건과 롱 스커트" } }
+];
+const COLORS = [
+ { t:"시럽코어 파스텔", d:"2027 봄·여름 런웨이에서 언급된 부드러운 색이에요.", c:[["병아리 노랑","#F7E58B"],["베이비 블루","#B8D8F5"],["캔디 핑크","#F7B6CD"]] },
+ { t:"겨울 포인트 컬러", d:"청록·딥그린·올리브는 소품에, 레드·퍼플은 니트에 쓰기 좋아요.", c:[["청록","#1F8A8A"],["딥그린","#1F4D3A"],["올리브","#6B7035"],["레드","#C23B3B"],["퍼플","#6B3FA0"]] },
+ { t:"어디에나 쓰는 베이스", d:"포인트 컬러를 받쳐 주는 기본색이에요. (스타일링 제안)", c:[["아이보리","#F5F0E4"],["베이지","#D8CFC2"],["차콜","#35353f"],["모카","#8a6a58"]] }
+];
+const ITEMS = [
+ ["27 봄·여름", ["미디 스커트","파스텔 카디건 셋업","A라인 원피스","피터팬 칼라 재킷","빅 셰이프 선글라스","롱 목걸이","바람막이·트랙 수트","플라워 프린트 탑"]],
+ ["26 가을·겨울", ["퍼 트리밍 코트","털 후드 야상","페이크 퍼 머플러","털모자","컬러 브이넥 니트","노르딕 패턴 니트","오페라 글러브","승마 부츠","하렘 팬츠","벌룬 스커트"]]
+];
+
+/* ───────── 저장소 ───────── */
+let S = { fav: [], want: [] };
+try { const s = JSON.parse(localStorage.getItem("stylenote.v1") || "null"); if (s) S = Object.assign(S, s); } catch (e) {}
+const save = () => { try { localStorage.setItem("stylenote.v1", JSON.stringify(S)); } catch (e) {} };
+const toggle = (a, v) => { const i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); };
+
+/* ───────── 화면 ───────── */
+let season = "all";
+const cardHTML = st => `<div class="card" role="button" tabindex="0" data-id="${st.id}">${fig({ ...st.fig, label: st.fig.label })}
+  <button class="heart ${S.fav.includes(st.id) ? "on" : ""}" data-fav="${st.id}" aria-label="찜">${S.fav.includes(st.id) ? "♥" : "♡"}</button>
+  <div class="cb"><div class="sn">${SN[st.s]}</div><h3>${esc(st.name)}</h3><div class="tg"><span class="${st.s === "ss27" ? "s" : "w"}">${st.who}</span>${st.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div></div></div>`;
+function renderBar() { $("bar").innerHTML = SEASONS.map(s => `<button class="chip ${s[0] === season ? "on" : ""}" data-s="${s[0]}">${s[1]}</button>`).join(""); }
+function renderGrid() { $("grid").innerHTML = STYLES.filter(s => season === "all" || s.s === season).map(cardHTML).join(""); }
+function renderFav() {
+  const f = STYLES.filter(s => S.fav.includes(s.id));
+  $("favGrid").innerHTML = f.length ? f.map(cardHTML).join("") : `<div class="empty" style="grid-column:1/-1">스타일 카드의 ♡를 누르면 여기에 모여요.</div>`;
+  $("favItems").innerHTML = S.want.length ? S.want.map(x => `<div class="it on"><span>🛍️ ${esc(x)}</span></div>`).join("") : `<div class="empty">아이템 탭에서 갖고 싶은 옷을 체크해 보세요.</div>`;
+}
+function renderPals() {
+  $("pals").innerHTML = COLORS.map(g => `<div class="pal"><h3>${g.t}</h3><p>${g.d}</p><div class="sw">${g.c.map(c => `<div><i style="background:${c[1]}"></i><span><b>${c[0]}</b><small>${c[1]}</small></span></div>`).join("")}</div></div>`).join("");
+}
+function renderItems() {
+  $("items").innerHTML = ITEMS.map(([g, list]) => `<div class="ig"><h3>${g}</h3>${list.map(x => `<label class="it ${S.want.includes(x) ? "on" : ""}"><input type="checkbox" data-w="${esc(x)}" ${S.want.includes(x) ? "checked" : ""}><span>${esc(x)}</span></label>`).join("")}</div>`).join("");
+}
+function openSheet(id) {
+  const st = STYLES.find(s => s.id === id); if (!st) return;
+  $("sheet").innerHTML = `<button class="close" aria-label="닫기">×</button><div class="dg"><div class="fg">${fig({ ...st.fig })}</div><div class="info">
+    <div class="en">${SN[st.s]} · ${st.en}</div><h2>${esc(st.name)}</h2><div class="tg"><span class="${st.s === "ss27" ? "s" : "w"}">${st.who}</span>${st.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
+    <p>${esc(st.desc)}</p><h4>대표 아이템</h4><ul>${st.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    <h4>입는 법 (스타일링 제안)</h4><ul>${st.how.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    <h4>컬러</h4><div class="dots">${st.pal.map(c => `<i style="background:${c}" title="${c}"></i>`).join("")}</div>
+    <button class="btn ${S.fav.includes(st.id) ? "on" : ""}" data-fav="${st.id}">${S.fav.includes(st.id) ? "♥ 찜했어요" : "♡ 찜하기"}</button></div></div>`;
+  $("ov").hidden = false; document.body.style.overflow = "hidden"; $("sheet").scrollTop = 0;
+}
+function closeSheet() { $("ov").hidden = true; document.body.style.overflow = ""; }
+function refresh() { renderGrid(); renderFav(); }
+document.addEventListener("click", e => {
+  const fv = e.target.closest("[data-fav]");
+  if (fv) { e.stopPropagation(); toggle(S.fav, fv.dataset.fav); save(); refresh(); if (!$("ov").hidden) openSheetKeep(fv.dataset.fav); return; }
+  const cd = e.target.closest(".card"); if (cd && cd.dataset.id) { openSheet(cd.dataset.id); return; }
+  if (e.target.closest(".close") || e.target === $("ov")) closeSheet();
+});
+function openSheetKeep(id) { const t = $("sheet").scrollTop; openSheet(id); $("sheet").scrollTop = t; }
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("card")) { e.preventDefault(); openSheet(e.target.dataset.id); } });
+$("bar").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; season = b.dataset.s; renderBar(); renderGrid(); };
+$("rand").onclick = () => { const l = STYLES.filter(s => season === "all" || s.s === season); const a = new Uint32Array(1); crypto.getRandomValues(a); openSheet(l[a[0] % l.length].id); };
+$("items").onchange = e => { const w = e.target.dataset.w; if (w === undefined) return; toggle(S.want, w); save(); renderItems(); renderFav(); };
+$("tabs").onclick = e => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b));
+  ["style", "color", "item", "fav"].forEach(k => $("v-" + k).hidden = k !== b.dataset.v);
+  if (b.dataset.v === "fav") renderFav();
+};
+renderBar(); renderGrid(); renderPals(); renderItems(); renderFav();
+</script>
+</body>
+</html>
